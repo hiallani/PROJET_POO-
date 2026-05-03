@@ -18,7 +18,7 @@ public class Grid {
         }
     }
 
-    // Relie les cases entre elles
+    // ça Relie les cases entre elles
     private void initializeNeighbors() {
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
@@ -45,4 +45,20 @@ public class Grid {
     public int getSize() {
         return SIZE;
     }
+
+    public void display() {
+    System.out.println("Grille :");
+    System.out.println("   1  2  3  4");
+
+    for (int row = 0; row < SIZE; row++) {
+        char letter = (char) ('A' + row);
+        System.out.print(letter + "  ");
+
+        for (int col = 0; col < SIZE; col++) {
+            System.out.print(this.cells[row][col].getCard() + "  ");
+        }
+
+        System.out.println();
+    }
+}
 }

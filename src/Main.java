@@ -10,5 +10,10 @@ public class Main {
         System.out.println("A1 a une voisine en bas : " + (cellA1.getNeighbor(Direction.DOWN) != null));
         System.out.println("A1 a une voisine à gauche : " + (cellA1.getNeighbor(Direction.LEFT) != null));
         System.out.println("A1 a une voisine en haut : " + (cellA1.getNeighbor(Direction.UP) != null));
+    
+
+        //question 2
+        System.out.println("Question 2 : affichage de la grille");
+        grid.display();
     }
 }
