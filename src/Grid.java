@@ -1,9 +1,13 @@
 public class Grid {
     private static final int SIZE = 4;
     private Cell[][] cells;
+    private int emptyRow;
+    private int emptyCol;
 
     public Grid(Deck deck) {
         this.cells = new Cell[SIZE][SIZE];
+        this.emptyRow = -1;
+        this.emptyCol = -1;
 
         initializeCells(deck);
         initializeNeighbors();
@@ -55,10 +59,43 @@ public class Grid {
         System.out.print(letter + "  ");
 
         for (int col = 0; col < SIZE; col++) {
-            System.out.print(this.cells[row][col].getCard() + "  ");
+            if (this.cells[row][col].getCard() == null) {
+                System.out.print(".  ");
+            } else {
+                System.out.print(this.cells[row][col].getCard() + "  ");
+            }
         }
-
         System.out.println();
     }
+    }
+    public Card removeCard(int row, int col) {
+    // retire une carte de la grille et garde la position de la case vide pour le décalage
+    Cell cell = getCell(row, col);
+    if (cell.getCard() == null) {
+        throw new IllegalArgumentException("Cette case est déjà vide.");
+    }
+
+    Card removedCard = cell.getCard();
+    cell.setCard(null);
+    this.emptyRow = row;
+    this.emptyCol = col;
+    return removedCard;
+    }
+
+
+    public void insertCard(Card card, Direction direction) {// cette méthode insère une carte     
+    if (emptyRow == -1 || emptyCol == -1) {
+        throw new IllegalStateException("Il n'y a pas de case vide.");
+    }
+
+    Cell emptyCell = getCell(emptyRow, emptyCol);
+    if (emptyCell.getNeighbor(direction) == null) {
+        throw new IllegalArgumentException("Insertion directe interdite.");
+    }
+
+    card.setVisible(true);
+    emptyCell.shift(direction, card);
+    this.emptyRow = -1;
+    this.emptyCol = -1;
 }
 }

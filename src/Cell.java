@@ -45,4 +45,21 @@ public class Cell {
             }
         }
     }
+    // cette méthode décale les cartes dans une direction jusqu'au bord de la grille
+    public Card shift(Direction direction, Card newCard) {
+    Cell nextCell = this.getNeighbor(direction);
+
+    
+    if (nextCell == null) {// si nextCell est null, ça veut dire qu'on est arrivé au bord de la grille
+        Card oldCard = this.card;
+        this.card = newCard;
+        return oldCard;
+    }
+    Card cardToMove = nextCell.shift(direction, newCard);
+
+    Card oldCard = this.card;
+    this.card = cardToMove;
+
+    return oldCard;
+}
 }
