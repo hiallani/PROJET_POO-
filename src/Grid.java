@@ -68,22 +68,36 @@ public class Grid {
         System.out.println();
     }
     }
+    
+
     public Card removeCard(int row, int col) {
-    // retire une carte de la grille et garde la position de la case vide pour le décalage
+    // retire une carte cachée de la grille et garde la position de la case vide
+
     Cell cell = getCell(row, col);
+
     if (cell.getCard() == null) {
         throw new IllegalArgumentException("Cette case est déjà vide.");
     }
 
+    if (cell.getCard().getVisible()) {
+        throw new IllegalArgumentException("Cette carte est déjà visible.");
+    }
+
     Card removedCard = cell.getCard();
+
+    // la carte retirée devient visible au centre du jeu
+    removedCard.setVisible(true);
+
     cell.setCard(null);
+
     this.emptyRow = row;
     this.emptyCol = col;
+
     return removedCard;
     }
 
 
-    public void insertCard(Card card, Direction direction) {// cette méthode insère une carte     
+    public void insertCard(Card card, Direction direction) {//pour insèrer une carte     
     if (emptyRow == -1 || emptyCol == -1) {
         throw new IllegalStateException("Il n'y a pas de case vide.");
     }
@@ -97,5 +111,16 @@ public class Grid {
     emptyCell.shift(direction, card);
     this.emptyRow = -1;
     this.emptyCol = -1;
+}
+public int calculateScore() {
+    int score = 0;
+
+    for (int row = 0; row < SIZE; row++) {
+        for (int col = 0; col < SIZE; col++) {
+            score = score + this.cells[row][col].getScoreValue();
+        }
+    }
+
+    return score;
 }
 }

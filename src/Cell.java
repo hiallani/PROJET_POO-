@@ -45,8 +45,8 @@ public class Cell {
             }
         }
     }
-    // cette méthode décale les cartes dans une direction jusqu'au bord de la grille
-    public Card shift(Direction direction, Card newCard) {
+    
+    public Card shift(Direction direction, Card newCard) {//décalage 
     Cell nextCell = this.getNeighbor(direction);
 
     
@@ -61,5 +61,50 @@ public class Cell {
     this.card = cardToMove;
 
     return oldCard;
+}
+public boolean hasSameNeighborValue() {
+    // cette méthode vérifie si la carte a une voisine avec la même valeur
+
+    if (this.card == null) {
+        return false;
+    }
+
+    Cell up = this.getNeighbor(Direction.UP);
+    Cell down = this.getNeighbor(Direction.DOWN);
+    Cell left = this.getNeighbor(Direction.LEFT);
+    Cell right = this.getNeighbor(Direction.RIGHT);
+
+    if (up != null && up.getCard() != null && up.getCard().getValue() == this.card.getValue()) {
+        return true;
+    }
+
+    if (down != null && down.getCard() != null && down.getCard().getValue() == this.card.getValue()) {
+        return true;
+    }
+
+    if (left != null && left.getCard() != null && left.getCard().getValue() == this.card.getValue()) {
+        return true;
+    }
+
+    if (right != null && right.getCard() != null && right.getCard().getValue() == this.card.getValue()) {
+        return true;
+    }
+
+    return false;
+}
+
+public int getScoreValue() {
+    
+    
+
+    if (this.card == null) {// si la carte a une voisine de même valeur, elle est neutralisée
+        return 0;
+    }
+
+    if (hasSameNeighborValue()) {
+        return 0;
+    }
+
+    return this.card.getValue();// sinon elle compte sa valeur dans le score
 }
 }

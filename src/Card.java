@@ -25,10 +25,9 @@ public class Card {
 
     @Override
     public String toString() {
-        if (this.visible==true){
-            return ("cette carte est de valeur :"+this.value+" et la carte est visible");
-        }
-        return ("cette carte est de valeur :"+this.value+" et la carte n'est pas visible");
-
+    if (this.visible == true) {
+        return String.valueOf(this.value);
     }
+    return "? ";
+}
 }
